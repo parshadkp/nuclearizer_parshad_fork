@@ -65,7 +65,7 @@ MSubModuleACSTrigger::MSubModuleACSTrigger() : MSubModule()
   m_ACSThreshold = -1.0; // Need to change this value at some point
   
   m_NumACSHitCounts = 0;
-  m_NumBGOHitsErased = 0;
+  m_NumACSHitsErased = 0;
 
   m_FirstTime = std::numeric_limits<double>::max();
   m_LastTime = 0.0;
@@ -111,7 +111,7 @@ bool MSubModuleACSTrigger::Initialize()
   m_ACSHitCrystalID.assign(nACSPanels, vector<int>());
   m_TotalACSDeadtime.assign(nACSPanels, 0.0);
   m_NumACSHitCounts = 0;
-  m_NumBGOHitsErased = 0;
+  m_NumACSHitsErased = 0;
   m_FirstTime = std::numeric_limits<double>::max();
   m_LastTime = 0.0;
   m_DeadTimeEnd = MTime(0.0);
@@ -152,13 +152,13 @@ double MSubModuleACSTrigger::CalculateASICDeadtime(vector<int> CrystalIDs)
     return 0.0;
   }
 
-  unordered_set<int> BGOCrystalsSet;
+  unordered_set<int> ACSCrystalsSet;
   for (int ID : CrystalIDs) {
-    BGOCrystalsSet.insert(ID);
+    ACSCrystalsSet.insert(ID);
   }
 
-  // Count the number of unique channels read out (2 for each hit in the BGO)
-  countUnique = BGOCrystalsSet.size() * 2;
+  // Count the number of unique channels read out (2 for each hit in the ACS)
+  countUnique = ACSCrystalsSet.size() * 2;
   deadtime = m_ACSDelayBefore + (m_ASICDeadTimePerChannel * countUnique) + m_ACSDelayAfter;
   
   if (deadtime < m_ACSPulseDuration) {
@@ -251,7 +251,7 @@ bool MSubModuleACSTrigger::ProcessACSHits(MReadOutAssembly* Event)
       else {
         // Event occurred within deadtime
         m_IsACSDead = true;
-        m_NumBGOHitsErased += 1;
+        m_NumACSHitsErased += 1;
         Hit = CrystalHits.erase(Hit);
         continue;
       }
@@ -388,7 +388,7 @@ void MSubModuleACSTrigger::Finalize()
       cout << "Simulation time: " << simTime << " seconds" << endl;
     }
     
-    cout << "Total BGO hits before BGO deadtime: " << m_NumACSHitCounts << endl;
+    cout << "Total ACS hits before ACS deadtime: " << m_NumACSHitCounts << endl;
     
     for (int i = 0; i < nACSPanels; i++) {
       cout << "ACS Panel " << i << " dead time: " << m_TotalACSDeadtime[i] << " seconds" << endl;
@@ -398,10 +398,10 @@ void MSubModuleACSTrigger::Finalize()
       }
     }
     
-    cout << "BGO hits erased due to BGO being dead: " << m_NumBGOHitsErased << endl;
+    cout << "ACS hits erased due to ACS being dead: " << m_NumACSHitsErased << endl;
     
     if (simTime > 0) {
-      double rateAfterDT = (m_NumACSHitCounts - m_NumBGOHitsErased) / simTime;
+      double rateAfterDT = (m_NumACSHitCounts - m_NumACSHitsErased) / simTime;
       cout << "ACS rate after deadtime: " << rateAfterDT << " cps" << endl;
     }
   }

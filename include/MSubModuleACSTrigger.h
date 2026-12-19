@@ -96,8 +96,8 @@ class MSubModuleACSTrigger : public MSubModule
   //! Get ACS hit counts
   int GetACSHitCounts() const { return m_NumACSHitCounts; }
 
-  //! Get BGO hits erased
-  int GetBGOHitsErased() const { return m_NumBGOHitsErased; }
+  //! Get ACS hits erased
+  int GetACSHitsErased() const { return m_NumACSHitsErased; }
 
   //! Check if ACS is currently dead
   bool IsACSDead() const { return m_IsACSDead; }
@@ -151,8 +151,8 @@ class MSubModuleACSTrigger : public MSubModule
   
   //! Number of ACS hits before deadtime
   unsigned long m_NumACSHitCounts;
-  //! Number of BGO hits erased due to deadtime
-  unsigned long m_NumBGOHitsErased;
+  //! Number of ACS hits erased due to deadtime
+  unsigned long m_NumACSHitsErased;
   //! Bool to store if corresponding ACS ASIC is dead or not
   bool m_IsACSDead;
 

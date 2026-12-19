@@ -153,7 +153,7 @@ bool UTNSubModuleACSTrigger::TestDefaults()
   Passed = EvaluateFalse("HasACSVeto()", "default", "No veto by default", M.HasACSVeto()) && Passed;
   Passed = EvaluateFalse("IsACSDead()", "default", "The ACS is not dead by default", M.IsACSDead()) && Passed;
   Passed = Evaluate("GetACSHitCounts()", "default", "No ACS hits", M.GetACSHitCounts(), 0) && Passed;
-  Passed = Evaluate("GetBGOHitsErased()", "default", "No erased hits", M.GetBGOHitsErased(), 0) && Passed;
+  Passed = Evaluate("GetACSHitsErased()", "default", "No erased hits", M.GetACSHitsErased(), 0) && Passed;
   Passed = EvaluateNear("GetTotalACSDeadtime()", "panel 0", "No dead time", M.GetTotalACSDeadtime(0), 0.0, 1e-15) && Passed;
   Passed = EvaluateNear("GetTotalACSDeadtime()", "panel 6", "An invalid panel returns 0", M.GetTotalACSDeadtime(6), 0.0, 1e-15) && Passed;
   Passed = EvaluateNear("GetACSDeadTimeEnd()", "default", "The dead time end is 0", M.GetACSDeadTimeEnd().GetAsDouble(), 0.0, 1e-15) && Passed;
@@ -285,7 +285,7 @@ bool UTNSubModuleACSTrigger::TestDeadTime()
   // Third hit within the dead time: erased
   Analyze(M, 100.000003, "X0", 5);
   Passed = EvaluateTrue("IsACSDead()", "hit within dead time", "The ACS is dead", M.IsACSDead()) && Passed;
-  Passed = Evaluate("GetBGOHitsErased()", "hit within dead time", "One hit is erased", M.GetBGOHitsErased(), 1) && Passed;
+  Passed = Evaluate("GetACSHitsErased()", "hit within dead time", "One hit is erased", M.GetACSHitsErased(), 1) && Passed;
 
   Analyze(M, 100.0000065);
   Passed = EvaluateTrue("HasACSVeto()", "6.5 us after the first hit", "The extended window still vetoes", M.HasACSVeto()) && Passed;
