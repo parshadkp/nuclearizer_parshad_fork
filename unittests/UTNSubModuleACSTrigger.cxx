@@ -97,7 +97,7 @@ MString UTNSubModuleACSTrigger::WriteDeadtimeFile()
   C += "1e-6 2e-6 3e-6 4e-6 5e-6\n";
   C += "# ACS: per channel, pulse duration, delay before, delay after, veto window delta\n";
   C += "1e-6 5e-6 1e-6 2e-6 0.5e-6\n";
-  MString FileName = GetTemporaryFileName("ACS.deadtime.txt");
+  MString FileName = GetTemporaryFileName("acs.deadtime.txt");
   if (WriteTextFile(FileName, C) == false) return "";
   return FileName;
 }
